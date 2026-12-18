@@ -52,6 +52,8 @@ async function bulkSave(req,env,u) {
 function bulkPage(){
  return html(layout('Products',`
  <style>
+ [hidden]{display:none!important}
+ .row-actions{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}.row-actions button{margin-top:0;font-size:12px;padding:6px 10px}.row-actions button:disabled{opacity:.45;cursor:not-allowed}.product-state{color:#c7e6a2;font-weight:700}
  .product-tools{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-block:10px}
  .product-tools button,.product-tools .button,.review-footer button{margin-top:0}
  .product-tools button:disabled{opacity:.45;cursor:not-allowed}
@@ -63,7 +65,7 @@ function bulkPage(){
  .bulk-table input:not([type=checkbox]),.bulk-table select,.bulk-table textarea{margin:0;font-size:13px;padding:8px;min-width:110px}
  .bulk-table td:nth-child(2){min-width:240px}.bulk-table td:nth-child(3){min-width:250px}
  .bulk-table td:nth-child(4),.bulk-table td:nth-child(5){min-width:220px}
- .bulk-table td:nth-child(6),.bulk-table td:nth-child(7){min-width:120px}
+ .bulk-table td:nth-child(6){min-width:100px}.bulk-table td:nth-child(7){min-width:155px}
  .bulk-table td:nth-child(8){min-width:135px}
  .bulk-table td small{display:block;margin-top:4px}.bulk-table input[type=checkbox]{width:18px;height:18px}
  .changed-row td{background:#263a2c}.bulk-scroll{overflow:auto;max-height:65vh;overscroll-behavior:contain;border:1px solid #34463b;border-radius:8px}
@@ -74,15 +76,15 @@ function bulkPage(){
  </style>
  <nav><a href="/ads/admin">Overview</a><a href="/ads/admin#campaigns">Campaigns</a><a href="/ads/admin/products" aria-current="page">Products</a><a href="/" target="_blank" rel="noopener">View Market ↗</a></nav>
  <section><h2>Paste products</h2>
- <label for="bulk-paste">Paste spreadsheet rows (Title, Description, Affiliate link, Image URL, Price, Shop, Category) or a full product listing.</label>
+ <label for="bulk-paste">Paste a product listing, a Markdown table, or spreadsheet rows (Title, Description, Affiliate link, Image URL, Price, Shop, Category).</label>
  <textarea id="bulk-paste" class="bulk-paste" placeholder="Paste your data here"></textarea>
  <div class="product-tools"><input id="import-file" type="file" accept=".csv,.tsv,text/csv,text/tab-separated-values" hidden><button id="choose-file" class="secondary" type="button">Choose CSV/TSV file</button><button id="import-rows" type="button">Import rows</button><button id="quick-paste" class="secondary" type="button">Quick Paste listing</button><button id="add-row" class="secondary" type="button">Add blank row</button></div>
- <small>CSV or tab-separated columns. Imported products are paused until you activate them.</small>
+ <small>Imported products are drafts. Check the details, then click Publish to list them in Market and start showing their ads.</small>
  </section>
  <section><h2>Product table</h2><p id="bulk-status" class="note" role="status" hidden></p>
  <div class="product-tools"><input id="bulk-search" type="search" placeholder="Search products" aria-label="Search products"><button id="export-rows" class="secondary" type="button">Export CSV</button><button id="review-changes" type="button" disabled>Review changes</button></div>
- <div class="product-tools"><span id="selection-count" class="muted">0 selected</span><button id="activate-selected" class="secondary" type="button" disabled>Activate</button><button id="pause-selected" class="secondary" type="button" disabled>Pause</button><button id="publish-selected" class="secondary" type="button" disabled>Show in Market</button><button id="hide-selected" class="secondary" type="button" disabled>Hide from Market</button><button id="discard-selected" class="secondary" type="button" disabled>Discard edits</button></div>
- <div class="bulk-scroll"><table class="bulk-table"><thead><tr><th><input id="select-all" type="checkbox" aria-label="Select all visible products"></th><th>Title</th><th>Description</th><th>Affiliate link</th><th>Image URL</th><th>Price</th><th>Shop</th><th>Category</th><th>Active</th><th>Market</th></tr></thead><tbody id="bulk-rows"></tbody></table></div>
+ <div class="product-tools"><span id="selection-count" class="muted">0 selected</span><button id="publish-selected" type="button" disabled>Publish selected</button><button id="unpublish-selected" class="secondary" type="button" disabled>Unpublish selected</button><button id="discard-selected" class="secondary" type="button" disabled>Discard edits</button></div>
+ <div class="bulk-scroll"><table class="bulk-table"><thead><tr><th><input id="select-all" type="checkbox" aria-label="Select all visible products"></th><th>Title</th><th>Description</th><th>Affiliate link</th><th>Image URL</th><th>Price</th><th>Shop</th><th>Category</th></tr></thead><tbody id="bulk-rows"></tbody></table></div>
  </section>
  <dialog id="bulk-review"><h2>Review changes</h2><ul id="bulk-review-list"></ul><div class="review-footer"><button id="commit-changes" type="button">Save changes</button><button id="cancel-review" class="secondary" type="button">Back</button></div></dialog>
  <script src="/ads/admin/products.js" defer></script>

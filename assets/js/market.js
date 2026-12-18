@@ -4,6 +4,7 @@
   const tabs = Array.from(document.querySelectorAll('[data-filter]'));
   const input = document.getElementById('product-search');
   const search = document.getElementById('search-box');
+  const priceFilter = document.getElementById('price-filter');
   const disclosure = document.getElementById('affiliate-note');
   const noResults = document.getElementById('no-results');
   const failure = document.getElementById('catalogue-error');
@@ -27,6 +28,17 @@
     a.target = '_blank';
     a.rel = 'nofollow sponsored noopener';
     return a;
+  }
+  // Only exact, explicitly US-dollar prices qualify; no currency conversion or guessing.
+  function usdPrice(value) {
+    const s=String(value??'').trim();
+    const number='(?:\\d{1,3}(?:,\\d{3})+(?:\\.\\d{1,2})?|\\d+(?:[.,]\\d{1,2})?|\\.\\d{1,2})';
+    const m=s.match(new RegExp('^(?:(?:US\\$|USD|\\$)\\s*('+number+')|('+number+')\\s*(?:USD|US\\$|\\$))$','i'));
+    if(!m)return null;
+    let raw=m[1]||m[2];
+    if(/,\d{1,2}$/.test(raw)&&!raw.includes('.'))raw=raw.replace(',','.');
+    else raw=raw.replace(/,/g,'');
+    const n=Number(raw);return Number.isFinite(n)&&n>=0?n:null;
   }
   function productCard(p) {
     if (!p || typeof p.title !== 'string' || !p.title.trim()) return null;
@@ -54,6 +66,8 @@
     if (typeof p.merchant === 'string' && p.merchant.trim()) body.append(element('p', 'merchant', p.merchant));
     const bottom = element('div', 'product-bottom');
     const price = typeof p.price === 'string' ? p.price.trim() : '';
+    const usd=usdPrice(price);
+    if(usd!==null)card.dataset.usd=String(usd);
     if (price) bottom.append(element('span', 'price', price));
     const shop = link(url, 'product-link');
     shop.textContent = price ? 'Shop now' : 'See price';
@@ -75,10 +89,12 @@
     const filter = category();
     const query = (input?.value || '').trim().toLocaleLowerCase();
     const cards = Array.from(grid.querySelectorAll('.product-card'));
+    const budget=priceFilter?.value||'all';
     let matches = 0;
     for (const card of cards) {
       const show = (filter === 'all' || card.dataset.category === filter) &&
-        (!query || card.textContent.toLocaleLowerCase().includes(query));
+        (!query || card.textContent.toLocaleLowerCase().includes(query)) &&
+        (budget==='all'||(card.dataset.usd!==undefined&&Number(card.dataset.usd)<Number(budget)));
       card.hidden = !show;
       if (show) matches++;
     }
@@ -108,8 +124,10 @@
     }
   }
   input?.addEventListener('input', update);
+  priceFilter?.addEventListener('change', update);
   clear?.addEventListener('click', () => {
     if (input) input.value = '';
+    if (priceFilter) priceFilter.value='all';
     location.hash = 'products';
     update();
   });

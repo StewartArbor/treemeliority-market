@@ -27,3 +27,9 @@ Spreadsheet columns (headers optional): Title, Description, Affiliate link, Imag
 Quick Paste uses local parsing, not a paid AI service. Review the proposed title, description, links and category before saving. The actual affiliate link and approved image URL must be supplied if missing.
 
 Deploy only cloudflare/worker.js. The associated bulk-client.js and bulk-server.js files are source references; the complete client and server are already embedded in worker.js. No new Cloudflare binding or database migration is necessary beyond the v0.4 automatic table setup.
+
+## Quick Paste and publishing (v0.6)
+
+Quick Paste accepts Markdown tables copied from chat, including linked URLs and separator rows, as well as ordinary product listings. The shop selector offers Temu, AliExpress, and Other (type any shop name). Shop detection from known affiliate URL hostnames is optional; check the actual merchant before publishing.
+
+Click Publish in the row or Publish selected to save and enable the product both in Market and in ad rotation. Unpublish disables both, while saving other edits remains available via Review changes. The public price dropdown filters only explicit USD prices; unknown prices and other currencies are excluded from dollar thresholds. No currency conversion or live price checking is performed.
