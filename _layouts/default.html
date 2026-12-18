@@ -3,53 +3,37 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% if page.title %}{{ page.title }} · {% endif %}Treemeliority Market</title>
+  <title>{% if page.market_home %}TreeMeliority Market{% elsif page.title %}{{ page.title | escape }} | TreeMeliority Market{% else %}TreeMeliority Market{% endif %}</title>
   <meta name="description" content="{{ page.description | default: site.description | escape }}">
   <link rel="canonical" href="{{ site.url }}{{ page.url }}">
   <meta name="mitgo-verification" content="0571eb1c-6901-4f08-9d2e-b53ffb778f31" />
-  <meta name="theme-color" content="#17241b">
+  <meta name="theme-color" content="#fffdf8">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Treemeliority Market">
+  <meta property="og:site_name" content="TreeMeliority Market">
   <meta property="og:title" content="{{ page.title | default: site.title | escape }}">
   <meta property="og:description" content="{{ page.description | default: site.description | escape }}">
   <meta property="og:url" content="{{ site.url }}{{ page.url }}">
-  <link rel="stylesheet" href="{{ '/style.css?v=tm3' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/style.css?v=market4' | relative_url }}">
 </head>
 <body>
-<header class="site-header">
-  <div class="shell header-inner">
-    <a class="brand" href="/">
-      <span class="brand-parent">TREEMELIORITY</span>
-      <span class="brand-market">MARKET</span>
-    </a>
-    <nav class="main-nav" aria-label="Main navigation">
-      <a href="/#essentials">Essentials</a>
-      <a href="/#curiosities">Curiosities</a>
-      <a href="/guides/">Field Notes</a>
-      <a href="/about/">About</a>
-    </nav>
-    <a class="parent-link" href="https://treemeliority.org/">treemeliority.org ↗</a>
-  </div>
-</header>
-
-<main>{{ content }}</main>
-
-<footer class="site-footer">
-  <div class="shell footer-grid">
-    <div>
-      <div class="footer-mark">TREEMELIORITY MARKET</div>
-      <p>Field tools, optics, growing equipment, and references for the living world.</p>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="{{ '/' | relative_url }}" aria-label="TreeMeliority Market home">TreeMeliority<span>Market</span></a>
+      {% unless page.market_home %}<a class="header-home" href="{{ '/' | relative_url }}">Shop</a>{% endunless %}
     </div>
-    <nav class="footer-links" aria-label="Footer navigation">
-      <a href="/about/">About</a>
-      <a href="/editorial-policy/">Editorial policy</a>
-      <a href="/privacy/">Privacy & affiliate disclosure</a>
-      <a href="/contact/">Contact</a>
-    </nav>
-  </div>
-  <div class="shell disclosure">
-    Treemeliority Market is an editorial and affiliate site, not a retailer. Purchases, payments, shipping, warranties, and returns are handled by third-party sellers. Some outbound links may be affiliate links, which means the site may earn a commission from qualifying purchases at no additional cost to the buyer.
-  </div>
-</footer>
+  </header>
+  <main{% if page.market_home %} class="home-main"{% endif %}>{{ content }}</main>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <nav class="footer-links" aria-label="Site information">
+        <a href="{{ '/about/' | relative_url }}">About</a>
+        <a href="{{ '/privacy/' | relative_url }}">Privacy</a>
+        <a href="{{ '/terms/' | relative_url }}">Terms</a>
+        <a href="{{ '/affiliate-disclosure/' | relative_url }}">Affiliate Disclosure</a>
+        <a href="{{ '/contact/' | relative_url }}">Contact</a>
+      </nav>
+      <p>© {{ 'now' | date: '%Y' }} <a href="https://treemeliority.org/">TreeMeliority</a></p>
+    </div>
+  </footer>
 </body>
 </html>

@@ -1,25 +1,19 @@
 {% assign p = include.product %}
-<article class="product-card{% if p.shelf == 'curiosities' %} curiosity-product{% endif %}">
-  {% if p.badge %}<div class="product-badge">{{ p.badge }}</div>{% endif %}
-  {% if p.image %}
-  <a class="product-image" href="{{ p.affiliate_url }}" target="_blank" rel="nofollow sponsored noopener">
-    <img src="{{ p.image }}" alt="{{ p.title | escape }}" loading="lazy">
-  </a>
-  {% else %}
-  <a class="product-image product-image-placeholder" href="{{ p.affiliate_url }}" target="_blank" rel="nofollow sponsored noopener" aria-label="View {{ p.title | escape }}">
-    <span>{{ p.category | default: p.shelf | upcase }}</span>
+{% assign group = 'useful' %}
+{% if p.shelf == 'curiosities' or p.shelf == 'fun' %}{% assign group = 'fun' %}{% endif %}
+<article class="product-card" data-category="{{ group }}">
+  {% if p.image and p.image != '' %}
+  <a class="product-photo" href="{{ p.affiliate_url | escape }}" target="_blank" rel="nofollow sponsored noopener" aria-label="See {{ p.title | escape }}">
+    <img src="{{ p.image | escape }}" alt="{{ p.title | escape }}" loading="lazy" decoding="async">
   </a>
   {% endif %}
   <div class="product-body">
-    <div class="product-meta">
-      <span>{{ p.category | default: p.shelf | upcase }}</span>
-      {% if p.merchant %}<span>{{ p.merchant }}</span>{% endif %}
-    </div>
-    <h3>{{ p.title }}</h3>
-    <p>{{ p.note }}</p>
+    <h2>{{ p.title | escape }}</h2>
+    {% if p.note and p.note != '' %}<p class="product-description">{{ p.note | escape }}</p>{% endif %}
+    {% if p.merchant and p.merchant != '' %}<p class="merchant">{{ p.merchant | escape }}</p>{% endif %}
     <div class="product-bottom">
-      <span class="product-price">{{ p.price | default: "See current price" }}</span>
-      <a class="product-link" href="{{ p.affiliate_url }}" target="_blank" rel="nofollow sponsored noopener">View product →</a>
+      {% if p.price and p.price != '' %}<span class="price">{{ p.price | escape }}</span>{% endif %}
+      <a class="product-link" href="{{ p.affiliate_url | escape }}" target="_blank" rel="nofollow sponsored noopener">{% if p.price and p.price != '' %}Shop now{% else %}See price{% endif %}<span aria-hidden="true">↗</span></a>
     </div>
   </div>
 </article>

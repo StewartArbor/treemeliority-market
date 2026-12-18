@@ -1,32 +1,11 @@
-# Treemeliority Market
+# TreeMeliority Market
 
-Static Jekyll affiliate marketplace for https://market.treemeliority.org/
+Public affiliate catalogue at https://market.treemeliority.org/
 
-## Adding a product
+## Add merchandise
 
-Products live in `_data/products.yml`. Add one YAML record per product:
+The current storefront uses `_data/products.yml`. Use `essentials` for Useful Things and `curiosities` for Fun Finds. Each product needs a real title and affiliate destination. Set `active: true` to publish it. Provide a merchant-approved photo URL, short friendly description, and current price if available; do not invent product details or pricing.
 
-```yaml
-- id: prism-reading-glasses
-  active: true
-  shelf: curiosities
-  category: optics
-  title: "90° Prism Reading Glasses"
-  note: "Read while lying flat without converting your cervical spine into punctuation."
-  image: "/assets/products/prism-reading-glasses.webp"
-  price: "About $7"
-  merchant: "AliExpress"
-  affiliate_url: "https://your-affiliate-link.example"
-  badge: "Optical oddity"
-```
+The Cloudflare Worker serving `/ads/*` is a separate deployment. Its D1 campaign registry and the public catalogue have not yet been synchronized. A future catalogue API can remove duplicate entry.
 
-Rules:
-
-- `shelf` must be `essentials` or `curiosities`.
-- Only `active: true` items render.
-- `affiliate_url` should be the checked merchant/deeplink destination.
-- `image`, `price`, `merchant`, and `badge` are optional.
-- Set `active: false` to retire an item without deleting its record.
-- Do not invent prices, ratings, stock, discounts, or reviews.
-
-Historical Rialto files remain in repository history; the live site is Treemeliority Market.
+The privacy and contact pages should be updated when a private contact form, email address, or new data collection is introduced.
