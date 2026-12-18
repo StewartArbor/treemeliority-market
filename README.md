@@ -17,3 +17,13 @@ Replace the existing Worker with `cloudflare/worker.js`. Keep your existing D1 b
 The updated Worker also preserves the existing click-tracking and admin form protection, including the same-origin referrer policy applied to admin pages.
 
 Do not invent price data, availability or product details. Use approved affiliate destinations and permitted images.
+
+## Bulk product editor (v0.5)
+
+Open [Products](https://market.treemeliority.org/ads/admin/products). Edit the grid, paste rows from a spreadsheet, select an existing CSV/TSV file, or paste a single listing using Quick Paste.
+
+Spreadsheet columns (headers optional): Title, Description, Affiliate link, Image URL, Price, Shop, Category. Optional headers ID, Active and Visible support exports and updates. Products are staged until you choose Review changes and Save changes. New rows are paused by default; activate them and show them in Market as needed. A save is automatically split into batches of up to 20 products. Each batch is atomic; if a later batch fails, already saved products are retained and unsaved changes remain staged.
+
+Quick Paste uses local parsing, not a paid AI service. Review the proposed title, description, links and category before saving. The actual affiliate link and approved image URL must be supplied if missing.
+
+Deploy only cloudflare/worker.js. The associated bulk-client.js and bulk-server.js files are source references; the complete client and server are already embedded in worker.js. No new Cloudflare binding or database migration is necessary beyond the v0.4 automatic table setup.
