@@ -5,7 +5,6 @@ lang: en
 permalink: /
 market_home: true
 ---
-{% assign products = site.data.products | where: "active", true %}
 <div class="market shell" id="market">
   <h1 class="visually-hidden">TreeMeliority Market</h1>
   <div class="catalogue-toolbar" id="products">
@@ -14,26 +13,17 @@ market_home: true
       <a href="#useful" data-filter="useful">Useful Things</a>
       <a href="#fun" data-filter="fun">Fun Finds</a>
     </nav>
-    {% if products.size > 0 %}
-    <label class="search-box">
+    <label class="search-box" id="search-box" hidden>
       <span class="visually-hidden">Search products</span>
       <input id="product-search" type="search" placeholder="Search products" autocomplete="off">
     </label>
-    {% endif %}
   </div>
-  {% if products.size > 0 %}
-  <p class="affiliate-note">We may earn a commission when you shop through our links.</p>
-  {% endif %}
-  <div class="product-grid" id="product-grid">
-    {% for product in products %}
-      {% if product.affiliate_url and product.title %}
-        {% include product-card.html product=product %}
-      {% endif %}
-    {% endfor %}
-  </div>
+  <p class="affiliate-note" id="affiliate-note" hidden>We may earn a commission when you shop through our links.</p>
+  <div class="product-grid" id="product-grid"></div>
+  <p class="affiliate-note" id="catalogue-error" role="status" hidden>Could not load products. Please refresh the page.</p>
   <div class="no-results" id="no-results" hidden role="status">
     <p>No products match your search.</p>
     <button type="button" id="clear-filters">Show all products</button>
   </div>
 </div>
-<script src="{{ '/assets/js/market.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/js/market.js?v=2' | relative_url }}" defer></script>

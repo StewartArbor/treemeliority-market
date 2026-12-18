@@ -23,6 +23,7 @@ exclude:
   - Gemfile
   - Gemfile.lock
   - _site
+  - cloudflare
   - en
   - ru
   - kz
