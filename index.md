@@ -7,11 +7,7 @@ market_home: true
 ---
 {% assign products = site.data.products | where: "active", true %}
 <div class="market shell" id="market">
-  <section class="market-intro" aria-labelledby="market-title">
-    <h1 id="market-title">Find something you <span>like.</span></h1>
-    <p>Useful things and fun little discoveries.</p>
-  </section>
-
+  <h1 class="visually-hidden">TreeMeliority Market</h1>
   <div class="catalogue-toolbar" id="products">
     <nav class="category-filters" aria-label="Product categories">
       <a href="#products" data-filter="all" aria-current="true">All products</a>
