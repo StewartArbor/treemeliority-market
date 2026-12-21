@@ -130,7 +130,6 @@ main { flex: 1 0 auto; }
 @media (max-width: 680px) {
   .shell, .page-narrow { width: calc(100% - 32px); }
   .header-inner { min-height: 62px; gap: 12px; }
-  .brand-mark { width: 32px; height: 32px; }
   .brand-name { font-size: 21px; }
   .market { padding-top: 16px; padding-bottom: 44px; }
   .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
@@ -149,7 +148,6 @@ main { flex: 1 0 auto; }
   .brand { gap: 7px; }
   .brand-name { font-size: 19px; }
   .category-filters a { padding: 7px 10px; font-size: 12px; }
-  .product-grid { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
 
@@ -195,3 +193,81 @@ main { flex: 1 0 auto; }
 .catalogue-controls { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
 .price-filter select { font:inherit; font-size:14px; font-weight:700; color:var(--ink); background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:10px 12px; min-height:43px; cursor:pointer; }
 @media(max-width:680px) { .catalogue-controls { width:100%; } .catalogue-controls .search-box { flex:1 1 150px; min-width:0; width:auto; } .price-filter select { font-size:13px; } }
+
+
+/* Compact discovery catalogue. */
+.market-intro {
+  display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center;
+  gap:5px 16px; margin:0 0 20px;
+}
+.market-intro h1 { margin:0; font-size:clamp(26px,3.2vw,38px); line-height:1.12; letter-spacing:-.045em; font-weight:850; }
+.market-intro p { grid-column:1 / -1; margin:0; color:var(--muted); font-size:15px; line-height:1.4; }
+.surprise-button {
+  display:inline-flex; align-items:center; justify-content:center; gap:6px;
+  min-height:44px; border:1px solid var(--line); border-radius:12px; background:var(--soft);
+  color:var(--green-dark); padding:8px 12px; font:inherit; font-size:14px; font-weight:750;
+  cursor:pointer; white-space:nowrap;
+}
+.surprise-button span { font-size:17px; color:var(--green); }
+.surprise-button:hover { border-color:var(--green); }
+.surprise-button:disabled { opacity:.5; cursor:default; }
+.product-card.surprise-pick { border-color:var(--green); box-shadow:0 0 0 2px var(--green); }
+.product-photo { position:relative; display:grid; place-items:center; }
+.product-photo img { position:absolute; inset:0; }
+.photo-fallback { color:#686b66; font-size:13px; }
+.product-bottom { display:flex; flex-direction:column; align-items:stretch; gap:8px; }
+.product-meta { display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:4px 9px; }
+.price { font-size:21px; line-height:1.15; letter-spacing:-.035em; color:var(--green-dark); }
+.merchant { overflow-wrap:anywhere; }
+.product-link { width:100%; min-height:44px; gap:5px; }
+.product-link span { flex-shrink:0; }
+.product-link:active, .surprise-button:active { transform:scale(.98); }
+.mobile-description { display:none; }
+.theme-toggle { display:inline-flex; justify-content:center; align-items:center; gap:6px; min-height:44px; }
+.theme-icon { font-size:23px; line-height:1; }
+.price-filter select:focus-visible, summary:focus-visible { outline:2px solid var(--green); outline-offset:2px; }
+
+@media (max-width:680px) {
+  .shell, .page-narrow { width:calc(100% - 24px); }
+  .header-inner { min-height:55px; }
+  .brand-name { font-size:20px; }
+  .theme-toggle { width:44px; height:44px; padding:0; }
+  .theme-label { display:none; }
+  .market { padding-top:14px; }
+  .market-intro { gap:6px 9px; margin-bottom:13px; }
+  .market-intro h1 { font-size:23px; line-height:1.13; }
+  .market-intro p { font-size:14px; line-height:1.4; max-width:48ch; }
+  .surprise-button { font-size:12px; padding:7px 9px; gap:4px; }
+  .catalogue-toolbar { gap:9px; }
+  .category-filters { width:100%; flex-wrap:nowrap; gap:5px; }
+  .category-filters a { display:flex; align-items:center; justify-content:center; min-height:40px; flex:1 1 auto; text-align:center; font-size:12px; padding:6px 7px; white-space:nowrap; }
+  .catalogue-controls { flex-wrap:nowrap; gap:7px; }
+  .price-filter { flex:0 0 auto; }
+  .price-filter select { min-height:42px; padding:8px 6px; font-size:13px; max-width:122px; }
+  .catalogue-controls .search-box { flex:1 1 0; min-width:0; }
+  .search-box input { min-height:42px; padding:8px 10px; font-size:16px; }
+  .search-box input::placeholder { font-size:14px; }
+  .affiliate-note { margin:10px 0 8px; font-size:12px; line-height:1.35; }
+  .product-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin-top:10px; }
+  .product-card { border-radius:12px; }
+  .product-body { padding:9px; gap:6px; }
+  .product-body h2 { font-size:14px; line-height:1.28; letter-spacing:-.015em; }
+  .product-bottom { padding-top:4px; gap:7px; }
+  .price { font-size:19px; }
+  .merchant { font-size:11px; }
+  .product-link { padding:8px 5px; font-size:12px; line-height:1.2; text-align:center; }
+  .desktop-description { display:none; }
+  .mobile-description { display:block; color:var(--muted); font-size:12px; }
+  .mobile-description summary { cursor:pointer; padding:4px 0; min-height:28px; }
+  .mobile-description p { font-size:12px; line-height:1.4; padding-bottom:3px; }
+}
+@media (max-width:340px) {
+  .category-filters a { font-size:11px; padding-inline:5px; }
+  .market-intro h1 { font-size:21px; }
+  .surprise-button { padding-inline:6px; }
+  .product-body { padding:7px; }
+  .product-link { font-size:11px; padding-inline:4px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .product-link:active, .surprise-button:active { transform:none; }
+}

@@ -9,6 +9,8 @@
   const noResults = document.getElementById('no-results');
   const failure = document.getElementById('catalogue-error');
   const clear = document.getElementById('clear-filters');
+  const surprise = document.getElementById('surprise-me');
+  let lastSurprise = null;
 
   function safeURL(value) {
     try {
@@ -47,35 +49,56 @@
     const card = element('article', 'product-card');
     card.dataset.category = p.category;
     const image = safeURL(p.image_url);
+    const photo = link(url, 'product-photo');
+    photo.setAttribute('aria-label', 'View ' + p.title + ' in shop');
+    const fallback = element('span', 'photo-fallback', 'No photo');
+    photo.append(fallback);
     if (image) {
-      const photo = link(url, 'product-photo');
-      photo.setAttribute('aria-label', 'See ' + p.title);
       const img = element('img');
       img.alt = p.title;
       img.loading = 'lazy';
       img.decoding = 'async';
       img.referrerPolicy = 'no-referrer';
-      img.addEventListener('error', () => photo.remove(), { once: true });
-      img.src = image;
+      img.addEventListener('error', () => {
+        img.remove();
+        fallback.hidden = false;
+      }, { once: true });
+      fallback.hidden = true;
       photo.append(img);
-      card.append(photo);
+      img.src = image;
     }
+    card.append(photo);
     const body = element('div', 'product-body');
-    body.append(element('h2', '', p.title));
-    if (typeof p.description === 'string' && p.description.trim()) body.append(element('p', 'product-description', p.description));
-    if (typeof p.merchant === 'string' && p.merchant.trim()) body.append(element('p', 'merchant', p.merchant));
+    const title = element('h2', '', p.title);
+    title.tabIndex = -1;
+    body.append(title);
+    const description = typeof p.description === 'string' ? p.description.trim() : '';
+    if (description) body.append(element('p', 'product-description desktop-description', description));
     const bottom = element('div', 'product-bottom');
     const price = typeof p.price === 'string' ? p.price.trim() : '';
-    const usd=usdPrice(price);
-    if(usd!==null)card.dataset.usd=String(usd);
-    if (price) bottom.append(element('span', 'price', price));
+    const usd = usdPrice(price);
+    if (usd !== null) card.dataset.usd = String(usd);
+    const meta = element('div', 'product-meta');
+    if (price) meta.append(element('span', 'price', price));
+    const merchant = typeof p.merchant === 'string' ? p.merchant.trim() : '';
+    if (merchant) meta.append(element('span', 'merchant', merchant));
+    if (price || merchant) bottom.append(meta);
     const shop = link(url, 'product-link');
-    shop.textContent = price ? 'Shop now' : 'See price';
+    const knownShop = /^(temu|aliexpress)$/i.test(merchant);
+    const shopName = /^temu$/i.test(merchant) ? 'Temu' : 'AliExpress';
+    shop.textContent = knownShop ? 'View on ' + shopName : 'View in shop';
+    shop.setAttribute('aria-label', 'View ' + p.title + (merchant ? ' on ' + merchant : ' in shop'));
     const arrow = element('span', '', '↗');
     arrow.setAttribute('aria-hidden', 'true');
     shop.append(arrow);
     bottom.append(shop);
     body.append(bottom);
+    if (description) {
+      const details = element('details', 'mobile-description');
+      details.append(element('summary', '', 'Details'));
+      details.append(element('p', 'product-description', description));
+      body.append(details);
+    }
     card.append(body);
     return card;
   }
@@ -103,6 +126,11 @@
       else tab.removeAttribute('aria-current');
     }
     if (noResults) noResults.hidden = !cards.length || matches > 0;
+    if (surprise) surprise.disabled = matches === 0;
+    if (lastSurprise?.hidden) {
+      lastSurprise.classList.remove('surprise-pick');
+      lastSurprise = null;
+    }
   }
   async function load() {
     try {
@@ -123,6 +151,19 @@
       if (failure) failure.hidden = false;
     }
   }
+  surprise?.addEventListener('click', () => {
+    const visible = Array.from(grid.querySelectorAll('.product-card')).filter(card => !card.hidden);
+    if (!visible.length) return;
+    const pool = visible.length > 1 ? visible.filter(card => card !== lastSurprise) : visible;
+    const picked = pool[Math.floor(Math.random() * pool.length)];
+    lastSurprise?.classList.remove('surprise-pick');
+    lastSurprise = picked;
+    picked.classList.add('surprise-pick');
+    // Bring the find to the top without opening an affiliate link or losing the filters.
+    grid.prepend(picked);
+    picked.querySelector('h2')?.focus({preventScroll:true});
+    picked.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block:'nearest'});
+  });
   input?.addEventListener('input', update);
   priceFilter?.addEventListener('change', update);
   clear?.addEventListener('click', () => {

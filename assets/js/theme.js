@@ -18,7 +18,10 @@
     if (meta) meta.content = dark ? '#181b1a' : '#fffdf8';
     const button = document.getElementById('theme-toggle');
     if (button) {
-      button.textContent = dark ? 'Light mode' : 'Dark mode';
+      const icon = button.querySelector('.theme-icon');
+      const label = button.querySelector('.theme-label');
+      if (icon) icon.textContent = dark ? '☼' : '☾';
+      if (label) label.textContent = dark ? 'Light mode' : 'Dark mode';
       button.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
     }
   }

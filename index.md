@@ -6,7 +6,11 @@ permalink: /
 market_home: true
 ---
 <div class="market shell" id="market">
-  <h1 class="visually-hidden">TreeMeliority Market</h1>
+  <section class="market-intro" aria-labelledby="market-title">
+    <h1 id="market-title">Little things worth discovering.</h1>
+    <button type="button" id="surprise-me" class="surprise-button" disabled><span aria-hidden="true">✦</span> Surprise me</button>
+    <p>Here I share cool stuff I find in online shops — useful gadgets, fun finds and little treats.</p>
+  </section>
   <div class="catalogue-toolbar" id="products">
     <nav class="category-filters" aria-label="Product categories">
       <a href="#products" data-filter="all" aria-current="true">All products</a>
@@ -31,7 +35,7 @@ market_home: true
     </label>
     </div>
   </div>
-  <p class="affiliate-note" id="affiliate-note" hidden>We may earn a commission when you shop through our links.</p>
+  <p class="affiliate-note" id="affiliate-note" hidden>I may earn a commission when you shop through my links.</p>
   <div class="product-grid" id="product-grid"></div>
   <p class="affiliate-note" id="catalogue-error" role="status" hidden>Could not load products. Please refresh the page.</p>
   <div class="no-results" id="no-results" hidden role="status">
@@ -39,4 +43,4 @@ market_home: true
     <button type="button" id="clear-filters">Show all products</button>
   </div>
 </div>
-<script src="{{ '/assets/js/market.js?v=3' | relative_url }}" defer></script>
+<script src="{{ '/assets/js/market.js?v=4' | relative_url }}" defer></script>
