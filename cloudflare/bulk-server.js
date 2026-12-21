@@ -54,6 +54,7 @@ function bulkPage(){
  <style>
  [hidden]{display:none!important}
  .row-actions{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}.row-actions button{margin-top:0;font-size:12px;padding:6px 10px}.row-actions button:disabled{opacity:.45;cursor:not-allowed}.product-state{color:#c7e6a2;font-weight:700}
+ .product-id{font:11px/1.4 ui-monospace,monospace;overflow-wrap:anywhere;color:#a5b7aa}.item-page-link{font-size:12px;padding:6px 4px;align-self:center}
  .product-tools{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-block:10px}
  .product-tools button,.product-tools .button,.review-footer button{margin-top:0}
  .product-tools button:disabled{opacity:.45;cursor:not-allowed}
@@ -79,7 +80,7 @@ function bulkPage(){
  <label for="bulk-paste">Paste a product listing, a Markdown table, or spreadsheet rows (Title, Description, Affiliate link, Image URL, Price, Shop, Category).</label>
  <textarea id="bulk-paste" class="bulk-paste" placeholder="Paste your data here"></textarea>
  <div class="product-tools"><input id="import-file" type="file" accept=".csv,.tsv,text/csv,text/tab-separated-values" hidden><button id="choose-file" class="secondary" type="button">Choose CSV/TSV file</button><button id="import-rows" type="button">Import rows</button><button id="quick-paste" class="secondary" type="button">Quick Paste listing</button><button id="add-row" class="secondary" type="button">Add blank row</button></div>
- <small>Imported products are drafts. Check the details, then click Publish to list them in Market and start showing their ads.</small>
+ <small>Each product receives a permanent ID. Publish it to start showing ads and unlock its shareable item link.</small>
  </section>
  <section><h2>Product table</h2><p id="bulk-status" class="note" role="status" hidden></p>
  <div class="product-tools"><input id="bulk-search" type="search" placeholder="Search products" aria-label="Search products"><button id="export-rows" class="secondary" type="button">Export CSV</button><button id="review-changes" type="button" disabled>Review changes</button></div>

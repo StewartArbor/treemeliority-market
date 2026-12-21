@@ -1,0 +1,28 @@
+---
+title: Product
+description: A little find from TreeMeliority Market.
+permalink: /item/
+---
+<div class="shell item-shell">
+  <a href="{{ '/' | relative_url }}" class="item-back">← Back to Market</a>
+  <p id="item-status" role="status">Loading item…</p>
+  <article class="item-detail" id="item-detail" hidden>
+    <div class="product-photo" id="item-photo"><span class="photo-fallback" id="item-photo-fallback">No photo</span></div>
+    <div class="item-copy">
+      <p class="item-category" id="item-category"></p>
+      <h1 id="item-title"></h1>
+      <p class="merchant" id="item-merchant" hidden></p>
+      <p class="product-description" id="item-description" hidden></p>
+      <span class="price" id="item-price" hidden></span>
+      <p class="item-price-note" id="item-price-note" hidden>Approximate price. Check the shop for the current price.</p>
+      <a id="item-shop" class="product-link" target="_blank" rel="nofollow sponsored noopener">View in shop ↗</a>
+      <p class="affiliate-note">I may earn a commission when you shop through my links.</p>
+      <div class="item-share">
+        <button type="button" class="surprise-button" id="copy-item-link">Copy item link</button>
+        <span class="item-share-status" id="copy-status" role="status"></span>
+        <input id="item-share-url" aria-label="Item link" readonly hidden>
+      </div>
+    </div>
+  </article>
+</div>
+<script src="{{ '/assets/js/item.js?v=1' | relative_url }}" defer></script>

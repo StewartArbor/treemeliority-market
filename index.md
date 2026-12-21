@@ -42,4 +42,4 @@ market_home: true
     <button type="button" id="clear-filters">Show all products</button>
   </div>
 </div>
-<script src="{{ '/assets/js/market.js?v=4' | relative_url }}" defer></script>
+<script src="{{ '/assets/js/market.js?v=5' | relative_url }}" defer></script>

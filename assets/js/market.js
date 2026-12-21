@@ -49,8 +49,10 @@
     const card = element('article', 'product-card');
     card.dataset.category = p.category;
     const image = safeURL(p.image_url);
-    const photo = link(url, 'product-photo');
-    photo.setAttribute('aria-label', 'View ' + p.title + ' in shop');
+    const itemUrl = typeof p.id === 'string' && /^[a-zA-Z0-9_-]{1,64}$/.test(p.id) ? '/item/?id='+encodeURIComponent(p.id) : null;
+    const photo = itemUrl ? element('a', 'product-photo') : link(url, 'product-photo');
+    if(itemUrl)photo.href=itemUrl;
+    photo.setAttribute('aria-label', 'View ' + p.title + (itemUrl?' details':' in shop'));
     const fallback = element('span', 'photo-fallback', 'No photo');
     photo.append(fallback);
     if (image) {
@@ -69,7 +71,8 @@
     }
     card.append(photo);
     const body = element('div', 'product-body');
-    const title = element('h2', '', p.title);
+    const title = element('h2', '', itemUrl?'':p.title);
+    if(itemUrl){const titleLink=element('a','item-title-link',p.title);titleLink.href=itemUrl;title.append(titleLink);}
     title.tabIndex = -1;
     body.append(title);
     const description = typeof p.description === 'string' ? p.description.trim() : '';

@@ -4,7 +4,7 @@ const EXPORT = ['id',...ORDER,'active','visible'];
 const INPUT_LABELS = {title:'Title',description:'Description',url:'Affiliate link',image_url:'Image URL',price:'Price',merchant:'Shop',category:'Category'};
 const LIMITS = {title:120,description:240,url:4000,image_url:2000,price:40,merchant:60};
 const aliases = {
-  id:'id', 'campaign id':'id', title:'title', name:'title', 'product title':'title','product name':'title',
+  id:'id', 'campaign id':'id', 'product id':'id', 'item id':'id', title:'title', name:'title', 'product title':'title','product name':'title',
   description:'description', note:'description', 'promotional text':'description',
   url:'url', link:'url', 'affiliate url':'url','affiliate link':'url','product link':'url','product url':'url','destination url':'url',
   image:'image_url', photo:'image_url', 'image url':'image_url','photo url':'image_url','creative image url':'image_url',
@@ -15,7 +15,7 @@ function normalizeKey(s){return String(s).replace(/^\uFEFF/,'').trim().toLowerCa
 function normalizedCategory(v){return /^(useful(?: things)?|essentials)$/i.test(String(v).trim())?'useful':'fun';}
 function flag(v, fallback){const s=String(v??'').trim().toLowerCase();if(['1','true','yes','active','on','checked','✓'].includes(s))return true;if(['0','false','no','paused','off','unchecked'].includes(s))return false;return fallback;}
 function validURL(v){try{const u=new URL(v);return u.protocol==='https:'&&!u.username&&!u.password;}catch{return false;}}
-function newId(){return 'product-'+crypto.randomUUID().slice(0,18);}
+function newId(){return 'product-'+crypto.randomUUID();}
 function cleanCell(v){
   let t=String(v??'').replace(/<br\s*\/?\s*>/gi,' ').trim();
   const link=t.match(/^\[([^\]]*)\]\((https:\/\/.+)\)$/i);
@@ -163,6 +163,10 @@ function csv(rows){return EXPORT.map(csvCell).join(',')+'\r\n'+rows.map(r=>EXPOR
   }
   function element(tag,text){const e=document.createElement(tag);if(text!=null)e.textContent=text;return e;}
   function visibleRows(){const q=query.value.trim().toLowerCase();return rows.filter(r=>!q||[r.id,r.title,r.merchant,r.description].join(' ').toLowerCase().includes(q));}
+  async function copyValue(value,label){
+    try{await navigator.clipboard.writeText(value);say(label+' copied.');}
+    catch(_){window.prompt('Copy '+label.toLowerCase()+':',value);}
+  }
   function render(){
     box.replaceChildren();const shown=visibleRows();
     for(const r of shown){
@@ -192,9 +196,16 @@ function csv(rows){return EXPORT.map(csvCell).join(',')+'\r\n'+rows.map(r=>EXPOR
         if(key==='title'){
           const old=baseline.get(r.id), state=element('small',!old?'Draft':old.active&&old.visible?'Published':old.active?'Ads only':'Unpublished');
           state.className='product-state';td.append(state);
+          const idLabel=element('small','ID: '+r.id);idLabel.className='product-id';td.append(idLabel);
           const actions=element('div');actions.className='row-actions';
           const publish=element('button',old?.active&&old.visible?'Update & publish':'Publish');publish.type='button';publish.disabled=saving||loading;publish.addEventListener('click',()=>publishRows([r]));actions.append(publish);
           if(old?.active||old?.visible){const unpublish=element('button','Unpublish');unpublish.type='button';unpublish.className='secondary';unpublish.disabled=saving||loading;unpublish.addEventListener('click',()=>unpublishRows([r]));actions.append(unpublish);}
+          const copyId=element('button','Copy ID');copyId.type='button';copyId.className='secondary';copyId.addEventListener('click',()=>copyValue(r.id,'Product ID'));actions.append(copyId);
+          if(old?.active&&old.visible){
+            const itemUrl=new URL('/item/',location.origin);itemUrl.searchParams.set('id',r.id);
+            const view=element('a','Item page ↗');view.href=itemUrl.href;view.target='_blank';view.rel='noopener';view.className='item-page-link';actions.append(view);
+            const copyLink=element('button','Copy link');copyLink.type='button';copyLink.className='secondary';copyLink.addEventListener('click',()=>copyValue(itemUrl.href,'Item link'));actions.append(copyLink);
+          }
           td.append(actions);
         }
         tr.append(td);

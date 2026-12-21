@@ -33,3 +33,17 @@ Deploy only cloudflare/worker.js. The associated bulk-client.js and bulk-server.
 Quick Paste accepts Markdown tables copied from chat, including linked URLs and separator rows, as well as ordinary product listings. The shop selector offers Temu, AliExpress, and Other (type any shop name). Shop detection from known affiliate URL hostnames is optional; check the actual merchant before publishing.
 
 Click Publish in the row or Publish selected to save and enable the product both in Market and in ad rotation. Unpublish disables both, while saving other edits remains available via Review changes. The public price dropdown filters only explicit USD prices; unknown prices and other currencies are excluded from dollar thresholds. No currency conversion or live price checking is performed.
+
+## Permanent product IDs and item links (v0.7)
+
+Products already saved retain their campaign ID. New products receive a unique `product-<UUID>` ID when created; the ID is not changed on edit or publish. The product table shows the ID and Copy ID. Published products get Item page and Copy link controls.
+
+Public product permalink: `https://market.treemeliority.org/item/?id=PRODUCT_ID`. The page uses the public catalogue, so unpublished/paused products are unavailable. The title and photo in the storefront open the item page; the shop button goes directly to the original affiliate link. The static item page works with the previous Worker too; individual social-preview metadata is not server-rendered.
+
+Banner examples (replace the publisher and IDs with yours):
+
+- Random published Market product: `/ads/banner?site=my-game&pool=products`
+- One specific published product: `/ads/banner?site=my-game&product=PRODUCT_ID`
+- Random from selected product IDs: `/ads/banner?site=my-game&products=ID1,ID2`
+
+The same parameters work for square and native formats. Product selections exclude unpublished, inactive, non-affiliate or zero-weight campaigns. Requests with no eligible product return an empty ad; they do not substitute an unrelated ad. Existing embed links without these parameters retain their old all-active-campaign rotation. The admin Embed code generator supports random products and a specific item. Deploy `cloudflare/worker.js` to enable these ad selection and admin features; no new binding or database migration is required.
