@@ -34,7 +34,7 @@ market_home: true
     </label>
     </div>
   </div>
-  <p class="affiliate-note" id="affiliate-note" hidden>I may earn a commission when you shop through my links.</p>
+  <p class="affiliate-note" id="affiliate-note" hidden>Prices are approximate and can change. Check the shop for the current price. I may earn a commission when you shop through my links.</p>
   <div class="product-grid" id="product-grid"></div>
   <p class="affiliate-note" id="catalogue-error" role="status" hidden>Could not load products. Please refresh the page.</p>
   <div class="no-results" id="no-results" hidden role="status">
