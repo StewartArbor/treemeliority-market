@@ -22,7 +22,6 @@ market_home: true
       <span class="visually-hidden">Filter by price</span>
       <select id="price-filter">
         <option value="all">All prices</option>
-        <option value="1">Under $1</option>
         <option value="5">Under $5</option>
         <option value="10">Under $10</option>
         <option value="25">Under $25</option>
